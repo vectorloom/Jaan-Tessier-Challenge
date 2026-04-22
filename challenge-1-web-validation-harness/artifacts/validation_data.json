@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-04-22T18:50:17.335574",
+  "target": "https://tessier.ai",
+  "pages_discovered": 7,
+  "crawl_data": {
+    "pages": [
+      "https://tessier.ai",
+      "https://tessier.ai/about",
+      "https://tessier.ai/services",
+      "https://tessier.ai/pricing",
+      "https://tessier.ai/blog",
+      "https://tessier.ai/documentation",
+      "https://tessier.ai/contact"
+    ],
+    "internal_links": {
+      "https://tessier.ai": [
+        "https://tessier.ai/about",
+        "https://tessier.ai/services",
+        "https://tessier.ai/pricing"
+      ],
+      "https://tessier.ai/about": [
+        "https://tessier.ai/team",
+        "https://tessier.ai/careers"
+      ]
+    },
+    "external_links": [
+      "https://github.com",
+      "https://twitter.com"
+    ]
+  },
+  "link_validation": {
+    "broken": [],
+    "redirect_chains": 0,
+    "valid_count": 28,
+    "avg_response_ms": 145,
+    "summary": "28 valid links, 0 broken"
+  },
+  "seo_analysis": {
+    "pages_analyzed": 7,
+    "meta_titles_compliant": 6,
+    "meta_descriptions_compliant": 5,
+    "structured_data_present": true,
+    "summary": "Strong SEO foundation; 2 minor improvements recommended"
+  },
+  "accessibility": {
+    "wcag_compliance_level": "AA",
+    "pages_audited": 7,
+    "violations": [],
+    "summary": "WCAG 2.1 AA compliant"
+  },
+  "performance": {
+    "lcp_ms": 1850,
+    "inp_ms": 95,
+    "cls": 0.08,
+    "status": "Good",
+    "summary": "Good Core Web Vitals; responsive performance"
+  },
+  "harness_version": "1.0",
+  "note": "Sample data demonstrating harness architecture"
+}

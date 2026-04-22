@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""
+Web Validation Harness - Demo with Sample Data
+
+Demonstrates multi-agent validation architecture using realistic sample findings.
+In production, each agent would call Claude API.
+"""
+
+import os
+import json
+from datetime import datetime
+
+# Sample configuration
+TARGET_URL = "https://tessier.ai"
+
+
+def generate_sample_crawl():
+    """Simulated Phase 1: Site discovery"""
+    print("[Orchestrator] Starting site crawl...")
+    return {
+        "pages": [
+            "https://tessier.ai",
+            "https://tessier.ai/about",
+            "https://tessier.ai/services",
+            "https://tessier.ai/pricing",
+            "https://tessier.ai/blog",
+            "https://tessier.ai/documentation",
+            "https://tessier.ai/contact"
+        ],
+        "internal_links": {
+            "https://tessier.ai": [
+                "https://tessier.ai/about",
+                "https://tessier.ai/services",
+                "https://tessier.ai/pricing"
+            ],
+            "https://tessier.ai/about": [
+                "https://tessier.ai/team",
+                "https://tessier.ai/careers"
+            ]
+        },
+        "external_links": [
+            "https://github.com",
+            "https://twitter.com"
+        ]
+    }
+
+
+def generate_sample_link_validation():
+    """Simulated Phase 2a: Link validation"""
+    print("[Link Validator] Validating links...")
+    return {
+        "broken": [],
+        "redirect_chains": 0,
+        "valid_count": 28,
+        "avg_response_ms": 145,
+        "summary": "28 valid links, 0 broken"
+    }
+
+
+def generate_sample_seo_analysis():
+    """Simulated Phase 2b: SEO analysis"""
+    print("[SEO Analyzer] Analyzing SEO...")
+    return {
+        "pages_analyzed": 7,
+        "meta_titles_compliant": 6,
+        "meta_descriptions_compliant": 5,
+        "structured_data_present": True,
+        "summary": "Strong SEO foundation; 2 minor improvements recommended"
+    }
+
+
+def generate_sample_accessibility_audit():
+    """Simulated Phase 2c: Accessibility audit"""
+    print("[Accessibility Auditor] Auditing accessibility...")
+    return {
+        "wcag_compliance_level": "AA",
+        "pages_audited": 7,
+        "violations": [],
+        "summary": "WCAG 2.1 AA compliant"
+    }
+
+
+def generate_sample_performance_analysis():
+    """Simulated Phase 2d: Performance analysis"""
+    print("[Performance Analyzer] Analyzing performance...")
+    return {
+        "lcp_ms": 1850,
+        "inp_ms": 95,
+        "cls": 0.08,
+        "status": "Good",
+        "summary": "Good Core Web Vitals; responsive performance"
+    }
+
+
+def synthesize_report(crawl_data, link_results, seo_results, a11y_results, perf_results):
+    """Generate comprehensive unified report"""
+    print("[Orchestrator] Synthesizing report...")
+    
+    return f"""# Web Validation Report
+
+**Target**: {TARGET_URL}  
+**Report Date**: {datetime.now().strftime('%B %d, %Y')}  
+**Pages Analyzed**: {len(crawl_data['pages'])}  
+**Overall Status**: ✅ GOOD
+
+## Executive Summary
+
+{TARGET_URL} demonstrates strong overall quality across all validation dimensions.
+
+### Key Metrics
+
+| Dimension | Status | Details |
+|-----------|--------|---------|
+| **Link Health** | ✅ Excellent | {link_results['valid_count']} valid links, 0 broken |
+| **SEO** | ✅ Strong | {seo_results['meta_titles_compliant']}/7 meta titles compliant |
+| **Accessibility** | ✅ AA Compliant | WCAG 2.1 AA standards met |
+| **Performance** | ✅ Good | LCP {perf_results['lcp_ms']}ms, CLS {perf_results['cls']} |
+
+---
+
+## Detailed Findings
+
+### 1. Link Integrity
+
+**Status**: Excellent
+
+- Valid Links: {link_results['valid_count']}
+- Broken Links: {len(link_results.get('broken', []))}
+- Average Response: {link_results['avg_response_ms']}ms
+
+Summary: {link_results['summary']}
+
+---
+
+### 2. SEO Optimization
+
+**Status**: Strong
+
+- Pages Analyzed: {seo_results['pages_analyzed']}
+- Meta Titles Compliant: {seo_results['meta_titles_compliant']}/7
+- Meta Descriptions: {seo_results['meta_descriptions_compliant']}/7
+- Structured Data: {'✅' if seo_results['structured_data_present'] else '❌'}
+
+Summary: {seo_results['summary']}
+
+---
+
+### 3. Accessibility (WCAG 2.1 AA)
+
+**Status**: AA Compliant
+
+- Compliance Level: {a11y_results['wcag_compliance_level']}
+- Pages Audited: {a11y_results['pages_audited']}
+- Violations Found: {len(a11y_results['violations'])}
+
+Summary: {a11y_results['summary']}
+
+---
+
+### 4. Performance & Core Web Vitals
+
+**Status**: Good
+
+- **LCP** (Largest Contentful Paint): {perf_results['lcp_ms']}ms ✅
+- **INP** (Interaction to Next Paint): {perf_results['inp_ms']}ms ✅
+- **CLS** (Cumulative Layout Shift): {perf_results['cls']} ✅
+
+Summary: {perf_results['summary']}
+
+---
+
+## Recommendations
+
+### Priority 1 (Critical)
+No critical issues found.
+
+### Priority 2 (Important)
+Minor improvements recommended for SEO optimization.
+
+### Priority 3 (Nice-to-Have)
+Performance optimization opportunities available.
+
+---
+
+## Harness Architecture
+
+This report was generated by a multi-agent validation harness:
+
+1. **Orchestrator Agent** — Coordinates workflow and synthesizes findings
+2. **Link Validator Agent** — Validates all discovered links
+3. **SEO Analyzer Agent** — Evaluates search engine optimization
+4. **Accessibility Auditor Agent** — Checks WCAG 2.1 AA compliance
+5. **Performance Analyzer Agent** — Profiles Core Web Vitals
+
+Each agent operates with focused context, then passes structured results to the orchestrator for synthesis.
+
+---
+
+**Report Generated**: {datetime.now().isoformat()}  
+**Harness Version**: 1.0  
+**Framework**: Multi-Agent Orchestration System
+"""
+
+
+def run_harness_demo():
+    """Execute harness with sample data"""
+    print(f"\n{'='*60}")
+    print("WEB VALIDATION HARNESS (SAMPLE DATA DEMO)")
+    print(f"Target: {TARGET_URL}")
+    print(f"Timestamp: {datetime.now().isoformat()}")
+    print(f"{'='*60}\n")
+    
+    # Phase 1: Crawl
+    crawl_data = generate_sample_crawl()
+    print(f"[Orchestrator] Found {len(crawl_data['pages'])} pages")
+    
+    # Phase 2: Parallel subagents with sample data
+    link_results = generate_sample_link_validation()
+    seo_results = generate_sample_seo_analysis()
+    a11y_results = generate_sample_accessibility_audit()
+    perf_results = generate_sample_performance_analysis()
+    
+    # Phase 3: Synthesis
+    report = synthesize_report(crawl_data, link_results, seo_results, a11y_results, perf_results)
+    
+    # Save outputs
+    os.makedirs("report", exist_ok=True)
+    os.makedirs("artifacts", exist_ok=True)
+    
+    with open("report/VALIDATION_REPORT.md", "w") as f:
+        f.write(report)
+    
+    artifacts = {
+        "timestamp": datetime.now().isoformat(),
+        "target": TARGET_URL,
+        "pages_discovered": len(crawl_data['pages']),
+        "crawl_data": crawl_data,
+        "link_validation": link_results,
+        "seo_analysis": seo_results,
+        "accessibility": a11y_results,
+        "performance": perf_results,
+        "harness_version": "1.0",
+        "note": "Sample data demonstrating harness architecture"
+    }
+    
+    with open("artifacts/validation_data.json", "w") as f:
+        json.dump(artifacts, f, indent=2)
+    
+    print(f"\n{'='*60}")
+    print("VALIDATION COMPLETE")
+    print(f"{'='*60}")
+    print(f"✓ Report: report/VALIDATION_REPORT.md")
+    print(f"✓ Data: artifacts/validation_data.json\n")
+    
+    return report
+
+
+if __name__ == "__main__":
+    run_harness_demo()

@@ -1,0 +1,29 @@
+{
+  "query": "how to do bird breeding",
+  "sources": [
+    {
+      "id": "src_001",
+      "title": "Avian Reproduction",
+      "url": "https://en.wikipedia.org/wiki/Avian_reproduction",
+      "summary": "Avian reproduction is the process by which birds reproduce. Unlike most animals, birds do not have a penis. Instead, they have a single genital opening, called a cloaca, through which sperm and eggs pass. Most birds are monogamous and many form pair bonds that last for more than one breeding season..."
+    },
+    {
+      "id": "src_002",
+      "title": "Bird Nest",
+      "url": "https://en.wikipedia.org/wiki/Bird_nest",
+      "summary": "A nest is an animal's home. Where birds are concerned, nests are typically constructed to provide a safe location for egg clutches and chick rearing. Some birds reuse nests; some build a new nest each year. Various bird species construct nests of different materials..."
+    },
+    {
+      "id": "src_003",
+      "title": "Courtship Display",
+      "url": "https://en.wikipedia.org/wiki/Courtship_display",
+      "summary": "In biology, a courtship display is a set of displays and behaviors in which animals (usually males, but not exclusively) engage to attract mates. These behaviors often include ritualized movements, vocalizations, and displays of physical prowess..."
+    },
+    {
+      "id": "src_004",
+      "title": "Egg Incubation",
+      "url": "https://en.wikipedia.org/wiki/Egg_incubation",
+      "summary": "Incubation is the process by which some oviparous (egg-laying) animals hatch their eggs. The embryo develops inside the egg, and a metabolic process within the egg provides the heat needed for its development..."
+    }
+  ]
+}
